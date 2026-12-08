@@ -1,28 +1,18 @@
 
+
 package com.xanecraft.horrorcontrol;
 
-import com.mojang.serialization.Codec;
-import com.mojang.serialization.codecs.RecordCodecBuilder;
+import net.neoforged.fml.common.Mod;
 
-public record HorrorPreferences(
-        boolean itWasMyMistake,
-        boolean fromTheFog,
-        boolean presenceOfHerobrine
-) {
+@Mod(HorrorControl.MOD_ID)
+public class HorrorControl {
 
-    public static final Codec<HorrorPreferences> CODEC =
-            RecordCodecBuilder.create(instance -> instance.group(
-                    Codec.BOOL.optionalFieldOf("it_was_my_mistake", true)
-                            .forGetter(HorrorPreferences::itWasMyMistake),
+    public static final String MOD_ID = "horrorcontrol";
 
-                    Codec.BOOL.optionalFieldOf("from_the_fog", true)
-                            .forGetter(HorrorPreferences::fromTheFog),
+    public HorrorControl(net.neoforged.bus.api.IEventBus modEventBus) {
+        HorrorAttachments.register(modEventBus);
 
-                    Codec.BOOL.optionalFieldOf("presence_of_herobrine", true)
-                            .forGetter(HorrorPreferences::presenceOfHerobrine)
-            ).apply(instance, HorrorPreferences::new));
-
-    public static HorrorPreferences defaults() {
-        return new HorrorPreferences(true, true, true);
+        System.out.println("[Horror Control] Player protection system loaded!");
     }
 }
+
