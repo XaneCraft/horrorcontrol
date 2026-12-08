@@ -1,15 +1,28 @@
 
 package com.xanecraft.horrorcontrol;
 
-import net.neoforged.fml.common.Mod;
+import com.mojang.serialization.Codec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
 
-@Mod("horrorcontrol")
-public class HorrorControl {
+public record HorrorPreferences(
+        boolean itWasMyMistake,
+        boolean fromTheFog,
+        boolean presenceOfHerobrine
+) {
 
-    public static final String MOD_ID = "horrorcontrol";
+    public static final Codec<HorrorPreferences> CODEC =
+            RecordCodecBuilder.create(instance -> instance.group(
+                    Codec.BOOL.optionalFieldOf("it_was_my_mistake", true)
+                            .forGetter(HorrorPreferences::itWasMyMistake),
 
-    public HorrorControl() {
-        System.out.println("[Horror Control] Mod loaded!");
+                    Codec.BOOL.optionalFieldOf("from_the_fog", true)
+                            .forGetter(HorrorPreferences::fromTheFog),
+
+                    Codec.BOOL.optionalFieldOf("presence_of_herobrine", true)
+                            .forGetter(HorrorPreferences::presenceOfHerobrine)
+            ).apply(instance, HorrorPreferences::new));
+
+    public static HorrorPreferences defaults() {
+        return new HorrorPreferences(true, true, true);
     }
 }
-
