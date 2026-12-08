@@ -16,7 +16,8 @@ public final class HorrorSettings {
                 new HorrorPreferences(
                         enabled,
                         old.fromTheFog(),
-                        old.presenceOfHerobrine()
+                        old.presenceOfHerobrine(),
+                        old.hollowSteve()
                 )
         );
     }
@@ -29,7 +30,8 @@ public final class HorrorSettings {
                 new HorrorPreferences(
                         old.itWasMyMistake(),
                         enabled,
-                        old.presenceOfHerobrine()
+                        old.presenceOfHerobrine(),
+                        old.hollowSteve()
                 )
         );
     }
@@ -42,6 +44,21 @@ public final class HorrorSettings {
                 new HorrorPreferences(
                         old.itWasMyMistake(),
                         old.fromTheFog(),
+                        enabled,
+                        old.hollowSteve()
+                )
+        );
+    }
+
+    public static void setHollowSteve(Player player, boolean enabled) {
+        HorrorPreferences old = HorrorProtection.getPreferences(player);
+
+        player.setData(
+                HorrorAttachments.HORROR_PREFERENCES,
+                new HorrorPreferences(
+                        old.itWasMyMistake(),
+                        old.fromTheFog(),
+                        old.presenceOfHerobrine(),
                         enabled
                 )
         );
