@@ -9,10 +9,7 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.living.LivingChangeTargetEvent;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 
-@EventBusSubscriber(
-        modid = HorrorControl.MOD_ID,
-        bus = EventBusSubscriber.Bus.GAME
-)
+@EventBusSubscriber(modid = HorrorControl.MOD_ID)
 public final class ItWasMyMistakeCompatibility {
 
     private ItWasMyMistakeCompatibility() {
