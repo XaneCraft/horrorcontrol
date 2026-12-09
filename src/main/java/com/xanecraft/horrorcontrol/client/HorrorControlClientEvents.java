@@ -31,25 +31,14 @@ public final class HorrorControlClientEvents {
             return;
         }
 
-        int buttonX;
-        int buttonY;
-
-        if (screen instanceof TitleScreen) {
-            buttonX = 8;
-            buttonY = 8;
-        } else {
-            buttonX = 8;
-            buttonY = screen.height - 28;
-        }
-
         Button button = Button.builder(
                 Component.literal("Horror Control"),
                 clicked -> Minecraft.getInstance().setScreen(
                         new HorrorControlScreen(screen)
                 )
         ).bounds(
-                buttonX,
-                buttonY,
+                8,
+                8,
                 120,
                 20
         ).build();
