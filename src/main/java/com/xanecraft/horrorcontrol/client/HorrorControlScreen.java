@@ -7,7 +7,7 @@ import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.CycleButton;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
-import net.neoforged.neoforge.network.PacketDistributor;
+import net.neoforged.neoforge.client.network.ClientPacketDistributor;
 
 public class HorrorControlScreen extends Screen {
 
@@ -36,7 +36,7 @@ public class HorrorControlScreen extends Screen {
                                     itWasMyMistakeEnabled = enabled;
 
                                     if (Minecraft.getInstance().player != null) {
-                                        PacketDistributor.sendToServer(
+                                        ClientPacketDistributor.sendToServer(
                                                 new SetHorrorSettingPayload(
                                                         "it_was_my_mistake",
                                                         enabled
