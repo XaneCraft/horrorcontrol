@@ -3,11 +3,13 @@ package com.xanecraft.horrorcontrol;
 
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.player.Player;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.living.LivingChangeTargetEvent;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
+import net.neoforged.neoforge.event.tick.EntityTickEvent;
 
 @EventBusSubscriber(modid = HorrorControl.MOD_ID)
 public final class ItWasMyMistakeCompatibility {
@@ -36,6 +38,22 @@ public final class ItWasMyMistakeCompatibility {
         if (event.getNewAboutToBeSetTarget() instanceof Player player
                 && HorrorProtection.shouldProtectFromItWasMyMistake(player)) {
             event.setCanceled(true);
+        }
+    }
+
+    @SubscribeEvent
+    public static void onStopTick(EntityTickEvent.Post event) {
+        if (!(event.getEntity() instanceof Mob mob)) {
+            return;
+        }
+
+        if (!isStop(mob)) {
+            return;
+        }
+
+        if (mob.getTarget() instanceof Player player
+                && HorrorProtection.shouldProtectFromItWasMyMistake(player)) {
+            mob.setTarget(null);
         }
     }
 
